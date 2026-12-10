@@ -1,51 +1,56 @@
-import { useMemo, useState } from 'react'
-import Cabecalho from './components/Cabecalho'
-import Formulario from './components/Formulario'
-import ListaInscritos from './components/ListaInscritos'
-import './App.css'
+import { ToastContainer } from 'react-toastify';
+import FormInscricao from './components/FormInscricao';
+import './App.css';
 
-function App() {
-  const [inscritos, setInscritos] = useState([])
-  const [aviso, setAviso] = useState(null)
-
-  function adicionarInscrito(novoInscrito) {
-    const emailExiste = inscritos.some(
-      (pessoa) => pessoa.email.toLowerCase() === novoInscrito.email.toLowerCase()
-    )
-    if (emailExiste) {
-      setAviso({ tipo: 'erro', texto: 'Este e-mail já possui uma inscrição.' })
-      return false
-    }
-    setInscritos((atuais) => [...atuais, novoInscrito])
-    setAviso({ tipo: 'sucesso', texto: 'Inscrição realizada com sucesso!' })
-    return true
-  }
-
-  function removerInscrito(id) {
-    setInscritos((atuais) => atuais.filter((pessoa) => pessoa.id !== id))
-    setAviso({ tipo: 'sucesso', texto: 'Inscrição removida.' })
-  }
-
-  const total = useMemo(() => inscritos.length, [inscritos])
-
+export default function App() {
   return (
-    <div className="app">
-      <Cabecalho titulo="Semana de Tecnologia" subtitulo="Conhecimento, criatividade e inovação em um só lugar." />
-      <main className="app__conteudo">
-        <section className="intro">
-          <span className="eyebrow">EVENTO • INSCRIÇÕES ABERTAS</span>
-          <h2>Escolha sua próxima experiência.</h2>
-          <p>Garanta sua vaga em uma das oficinas práticas da nossa semana de tecnologia.</p>
-          <div className="stats"><strong>{total.toString().padStart(2, '0')}</strong><span>participantes inscritos</span></div>
-        </section>
-        {aviso && <div className={`aviso aviso--${aviso.tipo}`} role="status">{aviso.texto}</div>}
-        <div className="painel">
-          <Formulario aoCadastrar={adicionarInscrito} />
-          <ListaInscritos inscritos={inscritos} aoRemover={removerInscrito} />
+    <main className="pagina">
+      <div className="fundo-decorativo fundo-decorativo--um" />
+      <div className="fundo-decorativo fundo-decorativo--dois" />
+      <header className="cabecalho">
+        <a className="marca" href="#inicio" aria-label="TechWeek 2026 - início">
+          <span className="marca-icone">T<span>W</span></span>
+          <span>TECH<span className="marca-destaque">WEEK</span><small>2026 · SENAI</small></span>
+        </a>
+        <span className="cabecalho-status"><i /> INSCRIÇÕES ABERTAS</span>
+      </header>
+
+      <section className="hero" id="inicio">
+        <div className="hero-conteudo">
+          <span className="sobretitulo"><span /> UMA SEMANA PARA IR ALÉM DO CÓDIGO</span>
+          <h1>Seu próximo passo<br />começa <em>aqui.</em></h1>
+          <p>Uma semana de oficinas práticas, novas ideias e muita tecnologia. Escolha sua trilha e venha construir o futuro com a gente.</p>
+          <div className="hero-detalhes">
+            <div><span className="detalhe-icone">⌘</span><span><strong>TechWeek 2026</strong><small>Semana de oficinas de programação</small></span></div>
+            <div><span className="detalhe-icone">↗</span><span><strong>Aprenda fazendo</strong><small>Do primeiro componente à API</small></span></div>
+          </div>
         </div>
-        <footer>TechJovem Soluções <span>•</span> Protótipo acadêmico</footer>
-      </main>
-    </div>
-  )
+        <div className="hero-card">
+          <div className="card-orbita orbita-um" /><div className="card-orbita orbita-dois" />
+          <span className="card-tag">EVENTO DE TECNOLOGIA</span>
+          <div className="card-simbolo">&lt;<b>/</b>&gt;</div>
+          <div className="card-linha" />
+          <strong>IDEIAS VIRAM<br /><span>EXPERIÊNCIAS.</span></strong>
+          <small>CODE · CREATE · CONNECT</small>
+          <span className="card-numero">26</span>
+        </div>
+      </section>
+
+      <section className="form-section" aria-labelledby="titulo-form">
+        <div className="form-intro">
+          <span className="secao-numero">01 / SUA INSCRIÇÃO</span>
+          <h2 id="titulo-form">Garanta sua <em>vaga.</em></h2>
+          <p>Preencha seus dados. É rápido e você já fica mais perto da sua próxima experiência.</p>
+        </div>
+        <FormInscricao />
+      </section>
+
+      <footer className="rodape">
+        <span>TECHWEEK <b>2026</b></span>
+        <span>Feito para quem transforma curiosidade em conhecimento.</span>
+        <span>SENAI · MARACANÃ</span>
+      </footer>
+      <ToastContainer position="top-right" autoClose={3200} theme="colored" newestOnTop />
+    </main>
+  );
 }
-export default App
